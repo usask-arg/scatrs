@@ -11,6 +11,12 @@ updates:
     groups:
       cargo:
         patterns: ["*"]
+    # pyo3, pyo3-build-config and numpy move to a new 0.x together, by hand: Dependabot cannot
+    # bump pyo3 and numpy at once, so it would bump pyo3-build-config alone, against an older
+    # pyo3. Patch releases still come through.
+    ignore:
+      - dependency-name: pyo3-build-config
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:

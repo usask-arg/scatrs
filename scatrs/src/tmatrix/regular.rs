@@ -102,8 +102,8 @@ impl<T: Real> Series<T> {
         for (nn, slot) in a.iter_mut().enumerate().skip(1) {
             // Ã₀ = −Π_{i=1}^{n} (2i − 1)/(x_min |r_i(x_min)|) (|h₀(x_min)| = 1/x_min).
             let mut a0 = -T::one();
-            for i in 1..=nn {
-                a0 *= int::<T>(2 * i - 1) / (x_min * scales.h_ratio[i]);
+            for (i, &h_ratio) in scales.h_ratio[..=nn].iter().enumerate().skip(1) {
+                a0 *= int::<T>(2 * i - 1) / (x_min * h_ratio);
             }
             // Terms until they are past their peak and negligible at ξ_max (the term of l at
             // ξ_max is Ã_l ξ_max^{2l−n−1}; track it relative to Ã₀ ξ_max^{−n−1}).
@@ -130,8 +130,8 @@ impl<T: Real> Series<T> {
             // B̃₀ = Π_{i=1}^{k} s x_min/max(2i + 1, |z_max|) · |z_max| e^{−|Im z_max|} / 1 (j₀'s
             // b₀ = 1), the c_k of `Scales`.
             let mut b0 = real(scales.e_ratio[0].recip() * (-scales.im_z_max).exp());
-            for i in 1..=kk {
-                b0 = b0 * sx.scale((int::<T>(2 * i + 1) * scales.e_ratio[i]).recip());
+            for (i, &e_ratio) in scales.e_ratio[..=kk].iter().enumerate().skip(1) {
+                b0 = b0 * sx.scale((int::<T>(2 * i + 1) * e_ratio).recip());
             }
             let mut v = vec![b0];
             let (mut at_max, mut peak) = (b0.norm(), b0.norm());

@@ -16,6 +16,7 @@
 //! SCATRS_ACCURACY_MAP=$PWD/docs/validation/data/mie-accuracy-map.json \
 //!     cargo test -p scatrs --release --test mie_accuracy_map -- --nocapture
 //! ```
+#![allow(clippy::needless_range_loop)] // parallel per-output arrays are indexed together
 
 mod common;
 

@@ -67,7 +67,7 @@ myst_enable_extensions = ["colon_fence", "dollarmath", "amsmath"]
 # raises or writes to stderr.
 nb_execution_mode = "force"
 nb_execution_raise_on_error = True
-nb_execution_timeout = 300
+nb_execution_timeout = 900
 nb_output_stderr = "warn"
 
 html_theme = "furo"

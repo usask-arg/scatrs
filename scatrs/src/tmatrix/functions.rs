@@ -115,15 +115,15 @@ impl<T: Real> Radial<T> {
         let mut prev = Complex::new(cx, sx).scale(inv_x * scales.h_ratio[0].recip());
         // h₋₁ = e^{ix}/x (h_{−1} = j_{−1} + i y_{−1} = cos x/x + i sin x/x); σ₋₁ := σ₀.
         let mut r = Complex::new(inv_x, -T::one());
-        for k in 0..=n {
+        for (k, &h_ratio) in scales.h_ratio[..=n].iter().enumerate() {
             if k > 0 {
                 r = if k == 1 {
                     Complex::new(inv_x, -T::one())
                 } else {
                     real(inv_x * int::<T>(2 * k - 1)) - inv(r)
                 };
-                prev = hs.scale(scales.h_ratio[k].recip());
-                hs = (hs * r).scale(scales.h_ratio[k].recip());
+                prev = hs.scale(h_ratio.recip());
+                hs = (hs * r).scale(h_ratio.recip());
             }
             self.h.push(hs);
             self.h_x.push(hs.scale(inv_x));
